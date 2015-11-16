@@ -1,19 +1,19 @@
-This page is a short guide to the Arborator, a collaborative dependency annotation software.
+This page is a short guide to the [http://arborator.ilpga.fr Arborator], a collaborative dependency annotation software.
 
-It contains information for
+It contains information for 
 * annotators
 * validators (the referees between different annotations that decide on the final annotation to be included in the corpus)
 * arborator administrators, who assign the annoations and validation tasks
-* and site administrators (for installation of the software on an apache web server) 
+* and site administrators (for installation of the software on an apache web server)
 
-The software is designed for use in Mozilla Firefox. Google Chrome works partly. Other browsers are not supported. There is also a [[Arborator as viewer | simple viewing version of Arborator]], useful for integrating dependency graphs in your webpage. 
+The software is designed for use in Mozilla Firefox. Google Chrome works partly. Other browsers are not supported.
+There is also a [[Arborator as viewer | simple viewing version of Arborator]], useful for integrating dependency graphs in your webpage.
 
-
-## the editor 
+== the editor ==
 
 Most functions are accessible by keyboard and mouse:
 
-### shortcuts 
+=== shortcuts ===
 
 * TAB - shows next sentence. if not yet loaded, loads it. loops through sentences
 * SPACE - edit next word. if no word handeled yet, opens first word, loops through words
@@ -26,12 +26,12 @@ Most functions are accessible by keyboard and mouse:
 * in open menus: first letter of function or category loops through the funcs/cats with that letter
 * ctrl-s - save
 
-### mouse 
+=== mouse ===
 * pull governor on dependent token creates link, function menu opens. if shift is held down, existing link is preserved
 * click on function name or category opens corresponding menus
 * doubleclick on token: open all feature table
 
-### tree status 
+=== tree status ===
 each annotator can assign a status to each tree:
 * ''no tree'' if no tree has been saved by the user yet. clicking on the "no tree" label saves the currently visible tree
 * ''todo''
@@ -39,7 +39,7 @@ each annotator can assign a status to each tree:
 * ''problem''
 The status can be seen by other users on the project page.
 
-### export 
+=== export ===
 the graph of a tree can be exported in 
 * pdf
 * ps
@@ -49,20 +49,20 @@ the graph of a tree can be exported in
 * tiff
 * svg
 
-### compare mode 
+=== compare mode ===
 * validators and administrators have access to the compare mode (if there are two different annotation of the sentence):
 ** the fruit icon opens a list of the annotations for the sentence. 
 ** different annotations of the given sentence can be checked
 ** clicking on the fruit icon again gives a graphical representation of the different annotations of the sentence.
 ** wrong links in the unified tree can be erased and the corrected tree can be saved.
 
-### connecting and splitting 
+=== connecting and splitting ===
 Administrators see a special button, a chain symbol, at the far right of the buttons for each sentence.
 This allows for
 * connecting the sentence with the following sentence into one line. A simple click on the chain button opens an approval dialog.
 * splitting the sentence at any position into two separate lines. To do that, the administrator selects the word after which he or she wants to split the sentence. The word is then color highlighted. Then, a Ctrl-click on the chain button, opens an approval dialog.
 
-## the project page 
+== the project page ==
 
 * shows
 ** the assigned texts
@@ -89,15 +89,15 @@ This allows for
 
 ** erase texts
 
-###query
+===query===
 The Arborator also allows for simple queries in the database. In the field in the above right corner of the project page, google-like queries (space separated query terms) can be carried out. Hit "Enter" and the system will give back a list with snippets of sentences containing all the query terms. 
 
 Additionally, feature queries are possible: colon-separated attribute value pairs can be included like for example '''cat:N'''. "func" or "function" can be used to access function names.
 This is valid query: ''''agréable cat:I func:para_disfl''''
 
-Note, however that double categories or double function queries will look for a word that has all the features. For example the query cat:N lemma:red will look for words that have ''''both'''' the features catN and lemmared.
+Note, however that double categories or double function queries will look for a word that has all the features. For example the query cat:N lemma:red will look for words that have ''''both'''' the features cat=N and lemma=red.
 
-## account editing 
+== account editing ==
 * On the bottom of each page are links to logout and to edit the user account. The page provides
 ** information on passed site access
 ** change of password and real name
@@ -107,7 +107,7 @@ Note, however that double categories or double function queries will look for a 
 ** To edit the main config file and default user
 
 
-### User Administration 
+=== User Administration ===
 
 * Users can be simple annotators or validators
 * Annotators can only see their own trees and the trees by users specified in the project.cfg (generally the trees by ''parser'')
@@ -124,7 +124,7 @@ Be careful when editing user.ini files by hand: Don't leave temporary files in t
 
 ------
 
-## site administration and installation
+== site administration and installation==
 
 The software is written in Python (server side) and Javascript (client side). It is released under the [http://www.gnu.org/licenses/agpl-3.0.html GNU Affero GPL v3 licence]. The latest version can be obtained on [https://launchpad.net/arborator the Arborator's launchpad page].
 
@@ -164,9 +164,9 @@ The Arborator includes various open source scripts and software:
 ** svg2office
 
 
-### making Arborator run locally on an ubuntu machine for test purposes 
+=== making Arborator run locally on an ubuntu machine for test purposes ===
 
-### install apache 
+==== install apache ====
 
 either the whole lamp (if you want to use php or mysql):
  sudo apt-get install tasksel
@@ -180,7 +180,7 @@ try to visit http://localhost in your browser
 if it doesn't connect try
  sudo /etc/init.d/apache2 restart
 
-### linking the folder 
+==== linking the folder ====
 
 suppose you downloaded arborator into /home/me/arborator (i.e. the file index.cgi for example is in this folder)
 
@@ -193,7 +193,7 @@ make the folder accessible and writable for everyone (not a good idea for a publ
 check whether all .cgi files are executable. if not:
  sudo find /home/arborator -name "*.cgi" -exec chmod +x {} \;
 
-### apache configuration 
+==== apache configuration ====
 
 now look into /etc/apache2/sites-enabled/
 there should be the default server: 000-default
@@ -217,7 +217,7 @@ change it, save it, restart apache:
 
 now going on http://localhost/arborator in your browser should show the arborator start page
 
-### creating a new project 
+=== creating a new project ===
 
 
 *    create a folder with the name of the project in the projects directory
@@ -232,23 +232,23 @@ now going on http://localhost/arborator in your browser should show the arborato
 * you should not have to change anything outside of the projects folder. 
 ** only exception: you may want to add (rhapsodie xml or conll) files into the corpus folder, instead of manually uploading each file individually.
 
-### entering parser data 
+=== entering parser data ===
 In a usual setting, the data is automatically preparsed and only corrected by the annotators. CoNLL (Malt, 10 or 14) files as well as Rhapsodie XML files can be uploaded into the database from the project page. For the moment, all existing annotations on texts of the same name are erased when uploading a new file!!!
 * you can also enter the CoNLL or XML files manually into the database (using a python script) instead of clicking on each link on the site:
-look at the last lines of treebankfiles.py. the two essential lines are: sql  SQL(name_of_project) and sql.enterRhapsodie("corpus/xml/example.xml") for xml and sql.enterConll("corpus/conll/example.conll10") for CoNLL (Malt, CoNLL 10 and CoNLL 14 are accepted). 
+look at the last lines of treebankfiles.py. the two essential lines are: sql = SQL(name_of_project) and sql.enterRhapsodie("corpus/xml/example.xml") for xml and sql.enterConll("corpus/conll/example.conll10") for CoNLL (Malt, CoNLL 10 and CoNLL 14 are accepted). 
 
 * If users get their own login by signing up, they have to log on to confirm. Only then, the user is added to the database (and thus only then the user can be assigned an annotation task). In case of automatic creation of users (or manual creation by adding ini files), click once on User Administration / edit users so that all users are also included in the database.
 
 ------
 
 ------
-## further tweaks 
+== further tweaks ==
 
 The database is a file called arborator.db.sqlite. It's located in the project folder.
 * before doing any works on the databases, warn potential annotators by changing the name of the file xsitemessage.html into sitemessage.html
 * make a backup copy of your database (simply copy the file somewhere else)
 
-### bulk correction 
+=== bulk correction ===
 
 the distribution contains a script called bulkCorrectDatabase.py
 
@@ -262,7 +262,7 @@ however, it's very slow. usually, a direct access to the database is faster.
 	
 
 
-## TODO 
+== TODO ==
 
 * non destructive upload: integrate users's annotation without deleting existing annotations, even if tokens are slightly different (diff)
 * mode comparaison: referee, cohen's kappa
@@ -275,5 +275,6 @@ however, it's very slow. usually, a direct access to the database is faster.
 * check the simple graphical viewer:
 **        put ad hoc colors back in again (currently: project's colors)
 
+*    upload page: make trash file work, make rhapsodie xml work
 *    make tiny and fast js compilation
 *    redesign:       make project choice cookie based (and not form based)
