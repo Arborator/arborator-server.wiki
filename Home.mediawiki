@@ -6,7 +6,7 @@ It contains information for
 * arborator administrators, who assign the annoations and validation tasks
 * and site administrators (for installation of the software on an apache web server) 
 
-The software is designed for use in Mozilla Firefox. Google Chrome works partly. Other browsers are not supported. There is also a simple viewing version of Arborator, useful for integrating dependency graphs in your webpage. 
+The software is designed for use in Mozilla Firefox. Google Chrome works partly. Other browsers are not supported. There is also a [[Arborator as viewer | simple viewing version of Arborator]], useful for integrating dependency graphs in your webpage. 
 
 
 ## the editor 
