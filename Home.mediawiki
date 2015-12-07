@@ -86,8 +86,16 @@ This allows for
 *** click on "assign", choose the person, 
 **** click on "+" to assign a simple annotator (can't see the other annotators' annotations)
 **** click on "✓" to assign a validator (can see the other annotators' annotations)
-
 ** erase texts
+** add texts, see below
+
+===adding texts===
+* Click on "Add files to the database".
+* Above: Upload a new file to the site, Below: list of already uploaded file containing syntactic analyses (CoNLL)
+** To upload: Click on "Browse", choose the file, "OK", then "Upload"
+*** accepted file formats: Malt, CoNLL 10 (including orféo, ie. CoNLL 10+3), CoNLL 14
+* To include the file in the project: Click on the "^" button. If all goes well, the file is added to the database. Currently you have to refresh the Project page (F5) to see it.
+
 
 ===query===
 The Arborator also allows for simple queries in the database. In the field in the above right corner of the project page, google-like queries (space separated query terms) can be carried out. Hit "Enter" and the system will give back a list with snippets of sentences containing all the query terms. 
