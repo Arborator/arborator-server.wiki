@@ -28,6 +28,7 @@ Most functions are accessible by keyboard and mouse:
 
 === mouse ===
 * pull governor on dependent token creates link, function menu opens. if shift is held down, existing link is preserved
+* pull word to the top until the line changes color and let go to create a root link
 * click on function name or category opens corresponding menus
 * doubleclick on token: open all feature table
 
