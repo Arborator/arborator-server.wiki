@@ -243,12 +243,15 @@ now going on http://localhost/arborator in your browser should show the arborato
 ** this includes giving the list of categories and functions in separate files. In the editor, functions and categories not in the list will be shown in grey and cannot be assigned.
 ** each function and each category can be followed by a tab and a json/css description of how the arrows and categories should look like respectively
 
-*    make all new folders world read and writable: the projects folder, the export/cache folder, the user folder, and all their subfolders should be world read-writable. If you edit anything in the users folder, don't leave temporary folders (...ini~).
+*    make all new folders world read and writable: the projects folder, the export/cache folder, the user folder, and all their subfolders should be world read-writable. if it is not , you  could change the mode by :
+ chmod 777 files_or_folder
+If you edit anything in the users folder, don't leave temporary folders (...ini~).
 *    to create a new database, go to the root directory of the whole system (arborator) and run:
  python createDB.py name_of_project
 * an image file name_of-the_project.png can be placed in the project folder. this will be shown on the start page.
 * you should not have to change anything outside of the projects folder. 
 ** only exception: you may want to add (rhapsodie xml or conll) files into the corpus folder, instead of manually uploading each file individually.
+* Please make sure all your project folder is writable , 
 
 === entering parser data ===
 In a usual setting, the data is automatically preparsed and only corrected by the annotators. CoNLL (Malt, 10 or 14) files as well as Rhapsodie XML files can be uploaded into the database from the project page. For the moment, all existing annotations on texts of the same name are erased when uploading a new file!!!
@@ -257,6 +260,14 @@ look at the last lines of treebankfiles.py. the two essential lines are: sql = S
 
 * If users get their own login by signing up, they have to log on to confirm. Only then, the user is added to the database (and thus only then the user can be assigned an annotation task). In case of automatic creation of users (or manual creation by adding ini files), click once on User Administration / edit users so that all users are also included in the database.
 
+*Another way if you want  enter a data file like .conllu , you can follow this exemple in function main:
+    from database import SQL
+    trees=conll.conllFile2trees("../projects/yourproject/export/yourexemple.conllu")     
+    simpleEnterSentences(SQL("yourproject"),trees,"yourexemple", "parser", eraseAllAnnos=True)
+
+*Attention:
+** Make sure that you have imported SQL
+** If you did the option like:  eraseAllAnnos=True, the ealier annotations named "yourexemple" will be erased. 
 ------
 
 ------
