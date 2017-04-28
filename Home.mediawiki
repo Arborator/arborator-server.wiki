@@ -74,7 +74,7 @@ This allows for
 
 ** administrators additionally see a list of all the assignments per user
 
-* allows searching for words, functions, and other features in the database. See section "queries"
+* allows searching for words, functions, and other features in the database. See section "[[#query|queries]]"
 
 * allows for different types of conll export:
 ** by assignment: the text is exported with all its sentences, a file per user. i.e. all sentences of a text are exported even if the annotator did not save them as his or her own. in that case, the parser's trees are taken
