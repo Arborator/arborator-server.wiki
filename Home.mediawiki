@@ -74,9 +74,7 @@ This allows for
 
 ** administrators additionally see a list of all the assignments per user
 
-* allows searching for words in the database (by typing simply the word) as well searching for other features (attribute-value pairs separated by a colon without spaces, example: ''lemma:pouvoir''). You can mix words and other feature searches: ''lemma:pouvoir func:fixed tag:NOUN journée''. Note that feature searches are much slower as they are not precompiled.
-** supports "google type" research (quotes around multiple words to search for the whole string including spaces, AND (default), OR, *, ...).
-** shows snippets and gives direct access to the sentences and their annotations (only for simple word search, feature search does not provide snippets).
+* allows searching for words, functions, and other features in the database. See section "queries"
 
 * allows for different types of conll export:
 ** by assignment: the text is exported with all its sentences, a file per user. i.e. all sentences of a text are exported even if the annotator did not save them as his or her own. in that case, the parser's trees are taken
@@ -108,12 +106,14 @@ This allows for
 
 
 ===query===
-The Arborator also allows for simple queries in the database. In the field in the above right corner of the project page, google-like queries (space separated query terms) can be carried out. Hit "Enter" and the system will give back a list with snippets of sentences containing all the query terms. 
 
-Additionally, feature queries are possible: colon-separated attribute value pairs can be included like for example '''cat:N'''. "func" or "function" can be used to access function names.
-This is valid query: ''''agréable cat:I func:para_disfl''''
+The Arborator allows for queries in the database. In the field in the above right corner of the project page, google-like queries can be carried out: space separated query terms and quotes around multiple words to search for the whole string including spaces, AND (default), OR, *, ... Hit "Enter" and the system will give back a list of results with links to the corresponding sentence (with snippets of sentences containing all the query terms if no features were used). Note that feature searches are much slower as they are not precompiled.
 
-Note, however that double categories or double function queries will look for a word that has all the features. For example the query cat:N lemma:red will look for words that have ''''both'''' the features cat=N and lemma=red.
+* Feature queries: Colon-separated attribute value pairs can be included like for example '''cat:N'''. "func" or "function" can be used to access function names. These are valid queries: 
+** ''''agréable cat:I func:para_disfl''''
+** ''''lemma:pouvoir func:fixed tag:NOUN journée''''
+
+Note, however that double categories or double function queries will look for a word that has all the features. For example the query ''''cat:N lemma:red'''' will look for words that have ''''both'''' the features cat=N and lemma=red.
 
 == account editing ==
 * On the bottom of each page are links to logout and to edit the user account. The page provides
