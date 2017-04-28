@@ -74,7 +74,7 @@ This allows for
 
 ** administrators additionally see a list of all the assignments per user
 
-* allows searching for words in the database (by typing simply the word) as well searching for other features (attribute-value pairs separated by a colon without spaces, example: ''lemma:pouvoir''). It is not possible to search for functions. You can mix words and other feature searches: ''lemma:pouvoir journée''
+* allows searching for words in the database (by typing simply the word) as well searching for other features (attribute-value pairs separated by a colon without spaces, example: ''lemma:pouvoir''). You can mix words and other feature searches: ''lemma:pouvoir func:fixed tag:NOUN journée''. Note that feature searches are much slower as they are not precompiled.
 ** supports "google type" research (quotes around multiple words to search for the whole string including spaces, AND (default), OR, *, ...).
 ** shows snippets and gives direct access to the sentences and their annotations (only for simple word search, feature search does not provide snippets).
 
