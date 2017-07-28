@@ -206,7 +206,7 @@ suppose you downloaded arborator into /home/me/arborator (i.e. the file index.cg
 
 make the folder accessible and writable for everyone (not a good idea for a public server!):
 
- sudo -R a+rw /home/me/arborator
+ sudo chmod -R a+rw /home/me/arborator
 
 check whether all .cgi files are executable. if not:
  sudo find /home/arborator -name "*.cgi" -exec chmod +x {} \;
@@ -246,8 +246,8 @@ now going on http://localhost/arborator in your browser should show the arborato
 *    make all new folders world read and writable: the projects folder, the export/cache folder, the user folder, and all their subfolders should be world read-writable. if it is not , you  could change the mode by :
  chmod 777 files_or_folder
 If you edit anything in the users folder, don't leave temporary folders (...ini~).
-*    to create a new database, go to the root directory of the whole system (arborator) and run:
- python createDB.py name_of_project
+*    to create a new database, go to your newly created project directory (in arborator/projects) and run:
+ python ../lib/createDB.py name_of_project
 * an image file name_of-the_project.png can be placed in the project folder. this will be shown on the start page.
 * you should not have to change anything outside of the projects folder. 
 ** only exception: you may want to add (rhapsodie xml or conll) files into the corpus folder, instead of manually uploading each file individually.
