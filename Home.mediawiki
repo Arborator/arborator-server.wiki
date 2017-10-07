@@ -246,7 +246,7 @@ now going on http://localhost/arborator in your browser should show the arborato
 *    make all new folders world read and writable: the projects folder, the export/cache folder, the user folder, and all their subfolders should be world read-writable. if it is not , you  could change the mode by :
  chmod 777 files_or_folder
 If you edit anything in the users folder, don't leave temporary folders (...ini~).
-*    to create a new database, go to your newly created project directory (in arborator/projects) and run:
+*    to create a new database, go to the project directory (in arborator/projects) and run:
  python ../lib/createDB.py name_of_project
 * an image file name_of-the_project.png can be placed in the project folder. this will be shown on the start page.
 * you should not have to change anything outside of the projects folder. 
