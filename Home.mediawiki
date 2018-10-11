@@ -115,6 +115,25 @@ The Arborator allows for queries in the database. In the field in the above righ
 
 Note, however that double categories or double function queries will look for a word that has all the features. For example the query ''''cat:N lemma:red'''' will look for words that have ''''both'''' the features cat=N and lemma=red.
 
+===using the integrated Mate Parser for Bootstrapping===
+put ''''mate            =    1'''' In the config file. Then admins see a mate box on the project page and clicking it will take the validated trees and adds a tree for every sentence annotated by the "mate" user
+
+Simple steps:
+Say you have a annotated example treebank and a simple text file you want to parse.
+On the server:
+# Create a new project (new folder in projects of name XXX)
+# '''' cd lib '''' and then '''' python createDB.py XXX''''
+
+On the website of the new project:
+# Click on "Add files to the database" to upload treebank
+# Click on "Add files to the database" , then check "A sentence per line" to upload text file (one sentence per line, no empty lines!) ignore weird json, go back on step, refresh
+# attribute the treebank sample to a user as validator, the user has to change the status from todo to ok
+# check "all validated trees" in the mate box
+# wait before admiring the parse results.
+This can be repeated as soon as new trees have been validated.
+
+
+
 == account editing ==
 * On the bottom of each page are links to logout and to edit the user account. The page provides
 ** information on passed site access
